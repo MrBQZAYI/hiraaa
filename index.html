@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İyi ki Doğdun Hira ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family: 'Segoe UI', sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+h1{
+    font-size:50px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    margin:15px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#00ff99;
+    color:black;
+}
+
+#no{
+    background:#ff3b3b;
+    color:white;
+}
+
+#final{
+    display:none;
+    font-size:55px;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 15px hotpink; }
+    to{ text-shadow:0 0 35px deeppink; }
+}
+
+.footer{
+    position:fixed;
+    bottom:10px;
+    width:100%;
+    font-size:14px;
+    opacity:0.7;
+}
+
+.heart{
+    position:fixed;
+    top:-20px;
+    font-size:22px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="start">
+    <h1>Nasılsın Hira? </h1>
+    <button id="yes">İyiyim</button>
+    <button id="no">Kötüyüm</button>
+</div>
+
+<div class="container" id="final">
+    🎉 İYİ Kİ DOĞDUN<br>İYİ Kİ VARSIN  ❤️ 🎉
+</div>
+
+<div class="footer">~Design by Ayberk</div>
+
+<script>
+let noBtn = document.getElementById("no");
+let yesBtn = document.getElementById("yes");
+let finalText = document.getElementById("final");
+let startDiv = document.getElementById("start");
+
+let size = 22;
+
+noBtn.addEventListener("click", function(){
+    size += 12;
+    yesBtn.style.fontSize = size + "px";
+    yesBtn.style.padding = (size/2) + "px " + size + "px";
+
+    if(size > 80){
+        noBtn.style.display="none";
+    }
+});
+
+yesBtn.addEventListener("click", function(){
+    startDiv.style.display="none";
+    finalText.style.display="block";
+    confetti();
+    hearts();
+});
+
+function hearts(){
+    setInterval(()=>{
+        let heart = document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+    },200);
+}
+
+function confetti(){
+    const canvas = document.createElement("canvas");
+    document.body.appendChild(canvas);
+    canvas.style.position="fixed";
+    canvas.style.top=0;
+    canvas.style.left=0;
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+    const ctx = canvas.getContext("2d");
+
+    let pieces=[];
+    for(let i=0;i<200;i++){
+        pieces.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height,
+            size:Math.random()*6+4,
+            speed:Math.random()*3+2,
+            color:`hsl(${Math.random()*360},100%,50%)`
+        });
+    }
+
+    function update(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        pieces.forEach(p=>{
+            ctx.fillStyle=p.color;
+            ctx.fillRect(p.x,p.y,p.size,p.size);
+            p.y+=p.speed;
+            if(p.y>canvas.height) p.y=0;
+        });
+        requestAnimationFrame(update);
+    }
+    update();
+}
+</script>
+
+</body>
+</html>
